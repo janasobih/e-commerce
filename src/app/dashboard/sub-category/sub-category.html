@@ -1,0 +1,44 @@
+<div class="subcategory-management">
+  <div class="page-title">
+    <h1>SubCategory Management</h1>
+
+    <p>Manage your product subcategories</p>
+  </div>
+
+  <div class="form-card">
+    <button class="add-btn" (click)="openForm()">Add New SubCategory</button>
+    @if (isFormOpen) {
+      <app-sub-category-form [item]="selectedSubCategory" (close)="closeForm()">
+      </app-sub-category-form>
+    }
+  </div>
+
+  <div class="category-list-card">
+    <div class="card-header">
+      <h2>Active SubCategories</h2>
+    </div>
+    <div class="categories-grid">
+      @if (subCategory.length > 0) {
+        @for (item of subCategory; track item._id) {
+          <app-sub-category-card [item]="item" (edit)="onEdit($event)"> </app-sub-category-card>
+        }
+      } @else {
+        <p class="empty">No SubCategories Found</p>
+      }
+    </div>
+  </div>
+
+  <div class="category-list-card">
+    <h2>Deleted SubCategories</h2>
+
+    <div class="categories-grid">
+      @if (deletedSubCategory.length > 0) {
+        @for (item of deletedSubCategory; track item._id) {
+          <app-sub-category-card [item]="item" (edit)="onEdit($event)"> </app-sub-category-card>
+        }
+      } @else {
+        <p class="empty">No SubCategories Found</p>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,144 @@
+<div class="category-management">
+  <div class="page-title">
+    <h1>Category Management</h1>
+    <p>Manage your product categories</p>
+  </div>
+
+  <div class="category-card">
+    <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label> Category Name </label>
+
+          <input type="text" placeholder="Enter category name" formControlName="name" />
+        </div>
+
+        <div class="form-group">
+          <label> Slug </label>
+
+          <input type="text" placeholder="category-slug" formControlName="slug" />
+        </div>
+
+        <div class="form-group full">
+          <label> Category Image </label>
+
+          <input type="file" accept="image/*" (change)="onFileChange($event)" />
+        </div>
+      </div>
+
+      <div class="options">
+        <label>
+          <input type="checkbox" formControlName="isActive" />
+
+          Active
+        </label>
+      </div>
+
+      <button type="submit" class="save-btn">Save Category</button>
+    </form>
+  </div>
+
+  <div class="category-list-card">
+    <div class="card-header">
+      <h2>All Categories</h2>
+      <!-- <p>Total: {{ category.length }}</p> -->
+    </div>
+
+    @if (category.length > 0) {
+      <div class="categories-grid">
+        @for (item of category; track item._id) {
+          <div class="category-item-card">
+            <div class="image-wrapper">
+              <img [src]="staticUrl + item.img" [alt]="item.name" />
+            </div>
+
+            <div class="category-info">
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.slug }}</p>
+
+              @if (item.isActive) {
+                <span class="status active">Active</span>
+              } @else {
+                <span class="status inactive">Inactive</span>
+              }
+            </div>
+
+            <div class="actions">
+              <button class="edit-btn" (click)="onEdit(item)">Edit</button>
+
+              <button class="delete-btn" (click)="onDelete(item.slug)">Delete</button>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="empty">No categories found.</p>
+    }
+  </div>
+
+  <div class="category-list-card">
+    <div class="card-header">
+      <h2>Deleted Categories</h2>
+    </div>
+
+    @if (deletedCategory.length > 0) {
+      <div class="categories-grid">
+        @for (item of deletedCategory; track item._id) {
+          <div class="category-item-card">
+            <div class="image-wrapper">
+              <img [src]="staticUrl + item.img" [alt]="item.name" />
+            </div>
+
+            <div class="category-info">
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.slug }}</p>
+
+              @if (item.isActive) {
+                <span class="status active">Active</span>
+              } @else {
+                <span class="status inactive">Inactive</span>
+              }
+            </div>
+
+            <div class="actions">
+              <button class="edit-btn" (click)="onEdit(item)">Edit</button>
+              <button class="delete-btn" (click)="onUnDelete(item.slug)">unDelete</button>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="empty">No categories found.</p>
+    }
+  </div>
+
+  @if (isEditModalOpen) {
+    <div class="modal-overlay">
+      <div class="edit-modal">
+        <h2>Edit Category</h2>
+
+        <form [formGroup]="categoryForm">
+          <label>Name</label>
+          <input type="text" formControlName="name" />
+
+          <label>Slug</label>
+          <input type="text" formControlName="slug" />
+
+          <label>Image</label>
+          <input type="file" accept="image/*" (change)="onFileChange($event)" />
+
+          <label class="check">
+            <input type="checkbox" formControlName="isActive" />
+            Active
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="cancel" (click)="closeEditModal()">Cancel</button>
+
+            <button type="button" class="save-btn" (click)="onUpdate()">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

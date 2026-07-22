@@ -1,0 +1,29 @@
+<section class="faq-page">
+  <div class="faq-header">
+    <span>SUPPORT CENTER</span>
+
+    <h1>Frequently Asked Questions</h1>
+
+    <p>Find answers to the most common questions.</p>
+  </div>
+
+  <div class="faq-container">
+    @for (item of faq; track item) {
+      <div class="faq-item">
+        <button class="faq-question">
+          {{ item.quation }}
+        </button>
+
+        <div class="faq-answer">{{ item.answer }}</div>
+      </div>
+    }
+  </div>
+
+  <div class="help-box">
+    <h2>Still Need Help?</h2>
+
+    <p>Our support team is available anytime.</p>
+
+    <a routerLink="/contact">Contact Us</a>
+  </div>
+</section>

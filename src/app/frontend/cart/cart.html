@@ -1,0 +1,61 @@
+@if (cart) {
+  <section class="cart-container">
+    <div class="cart-left">
+      <h2>Shopping Cart</h2>
+      <p class="items-count">{{ cart.items.length }} Items</p>
+
+      @for (item of cart.items; track item._id) {
+        <div class="cart-item">
+          <img [src]="staticUrlFiles + item.product.img" [alt]="item.product.name" />
+
+          <div class="item-details">
+            <h3>{{ item.product.name }}</h3>
+
+            <p class="price">{{ item.product.price }} EGP</p>
+
+            <div class="quantity">
+              <button class="qty-btn" (click)="decrease(item.product._id)">−</button>
+
+              <span class="qty-value">
+                {{ item.quantity }}
+              </span>
+
+              <button class="qty-btn" (click)="increase(item.product._id)">+</button>
+            </div>
+          </div>
+
+          <div class="item-total">
+            <h4>{{ item.subtotal }} EGP</h4>
+
+            <button class="remove" (click)="remove(item.product._id)">Remove</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <aside class="summary">
+      <h2>Order Summary</h2>
+
+      <div class="row">
+        <span>Items</span>
+        <span>{{ cart.cartCount }}</span>
+      </div>
+
+      <div class="row">
+        <span>Shipping</span>
+        <span>Free</span>
+      </div>
+
+      <hr />
+
+      <div class="row total">
+        <span>Total</span>
+        <span>{{ cart.totalPrice }} EGP</span>
+      </div>
+      <button class="checkout" (click)="clear()">Clear Cart</button>
+      <button class="checkout">
+        <a routerLink="/checkout" (click)="checkout()">Proceed To Checkout</a>
+      </button>
+    </aside>
+  </section>
+}

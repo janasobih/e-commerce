@@ -1,0 +1,54 @@
+<div class="order-card">
+  <div class="order-header">
+    <div>
+      <h3>Order #{{ order._id | slice: 0 : 8 }}</h3>
+      <p>{{ order.createdAt | date: 'medium' }}</p>
+    </div>
+
+    <span class="status pending">
+      {{ order.status }}
+    </span>
+  </div>
+
+  <div class="customer-info">
+    <h4>Customer</h4>
+
+    <p><strong>Name:</strong> {{ order.shippingAddress.fullName }}</p>
+
+    <p><strong>Phone:</strong> {{ order.shippingAddress.phone }}</p>
+
+    <p>
+      <strong>Address:</strong>
+      {{ order.shippingAddress.country }}, {{ order.shippingAddress.city }},
+      {{ order.shippingAddress.street }}
+    </p>
+  </div>
+
+  <div class="products">
+    <h4>Products</h4>
+
+    @for (item of order.items; track item.product._id) {
+      <div class="product">
+        <img [src]="staticUrl + item.product.img" [alt]="item.product.name" />
+
+        <div>
+          <h5>{{ item.product.name }}</h5>
+
+          <p>Price : ${{ item.price }}</p>
+
+          <p>Qty : {{ item.quantity }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="footer">
+    <h3>Total : ${{ order.totalPrice }}</h3>
+
+    <div class="buttons">
+      <button class="ship" (click)="changeStatus('shipped')">Ship</button>
+
+      <button class="deliver" (click)="changeStatus('delivered')">Deliver</button>
+    </div>
+  </div>
+</div>

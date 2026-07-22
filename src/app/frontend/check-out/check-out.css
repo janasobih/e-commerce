@@ -1,0 +1,150 @@
+.checkout-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 6rem auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+
+.checkout-left {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.checkout-left h2 {
+  font-size: 34px;
+  color: #222;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.card input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.card input:focus {
+  outline: none;
+  border-color: #7c5cff;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+.payment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.checkout-right {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  height: max-content;
+  position: sticky;
+  top: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.checkout-right h3 {
+  margin-bottom: 25px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.product img {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.product div {
+  flex: 1;
+}
+
+.product h4 {
+  margin-bottom: 5px;
+}
+
+.product p {
+  color: #777;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  color: #555;
+}
+
+.total {
+  font-size: 22px;
+  font-weight: bold;
+  color: #111;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 14px;
+  background: #7c5cff;
+  color: white;
+  font-size: 17px;
+  margin-top: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.checkout-btn:hover {
+  background: #6245e6;
+  transform: translateY(-2px);
+}
+
+hr {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid #eee;
+}
+
+@media (max-width: 900px) {
+  .checkout-container {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-right {
+    position: static;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,77 @@
+.review-dashboard {
+  padding: 30px;
+}
+
+.review-card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.stars {
+  font-size: 24px;
+  color: #ddd;
+  margin-bottom: 10px;
+}
+
+.stars .active {
+  color: #f5b301;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.status.pending {
+  background: #f39c12;
+}
+
+.status.reviewed {
+  background: #3498db;
+}
+
+.status.approved {
+  background: #27ae60;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.approve {
+  background: #27ae60;
+}
+
+.reviewed {
+  background: #2980b9;
+}
+
+.pending {
+  background: #f39c12;
+}
+
+.delete {
+  background: #e74c3c;
+}

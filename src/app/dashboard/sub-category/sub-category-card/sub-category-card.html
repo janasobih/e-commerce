@@ -1,0 +1,27 @@
+<div class="categories-grid">
+  <div class="category-item-card">
+    <div class="image-wrapper">
+      <img [src]="staticUrl + item.img" [alt]="item.name" />
+    </div>
+
+    <div class="category-info">
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.slug }}</p>
+
+      <span class="status active">{{ item.category.name }}</span>
+
+      @if (item.isActive) {
+        <span class="status active">Active</span>
+      } @else {
+        <span class="status inactive">Inactive</span>
+      }
+      @if (item.isDeleted) {
+        <span class="status active">deleted</span>
+      }
+    </div>
+
+    <div class="actions">
+      <button class="edit-btn" (click)="onEdit()">Edit</button>
+    </div>
+  </div>
+</div>

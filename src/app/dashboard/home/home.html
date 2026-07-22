@@ -1,0 +1,75 @@
+<div class="dashboard-home">
+  <div class="page-header d-flex justify-content-between">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Welcome back, {{ name }}👋</p>
+    </div>
+    <div class="d-flex align-items-center">
+      <button>
+        <a (click)="logout()">
+          <i class="fa fa-users"></i>
+          LogOut
+        </a>
+      </button>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats">
+    <div class="card">
+      <div>
+        <h3>{{ category.length }}</h3>
+        <p>Total Category</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>{{ deletedCategory.length }}</h3>
+        <p>Total DeletedCategory</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>{{ subCategory.length }}</h3>
+        <p>Total SubCategory</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>{{ deletedSubCategory.length }}</h3>
+        <p>Total DeletedSubCategory</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>245</h3>
+        <p>Total Products</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>120</h3>
+        <p>Orders</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>560</h3>
+        <p>Customers</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>$12,450</h3>
+        <p>Total Revenue</p>
+      </div>
+    </div>
+  </div>
+</div>

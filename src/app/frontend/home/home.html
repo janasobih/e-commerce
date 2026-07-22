@@ -1,0 +1,80 @@
+@if (hero) {
+  <section
+    class="hero"
+    [style.background-image]="
+      'linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)), url(http://localhost:3000' +
+      hero.backgroundImage +
+      ')'
+    "
+  >
+    <div class="hero-content">
+      <span>{{ hero.badge }}</span>
+      <h1>{{ hero.title }}</h1>
+      <p>{{ hero.description }}</p>
+    </div>
+  </section>
+  <section class="marquee">
+    <div class="track">
+      {{ hero.marqueeText }}
+    </div>
+  </section>
+}
+
+@if (newArrivalProducts.length > 0) {
+  <section class="products-section">
+    <div class="d-flex justify-content-between">
+      <h2>New Arrival</h2>
+      <a routerLink="/product">Show More</a>
+    </div>
+
+    <div class="products d-flex overflow-auto gap-3 pb-3">
+      @for (product of newArrivalProducts; track product._id) {
+        <app-product-card [product]="product"> </app-product-card>
+      }
+    </div>
+  </section>
+}
+
+@if (bestSellerProducts.length > 0) {
+  <section class="products-section">
+    <div class="d-flex justify-content-between">
+      <h2>Best Seller</h2>
+      <a routerLink="/product">Show More</a>
+    </div>
+
+    <div class="products d-flex overflow-auto gap-3 pb-3">
+      @for (product of bestSellerProducts; track product._id) {
+        <app-product-card [product]="product"> </app-product-card>
+      }
+    </div>
+  </section>
+}
+
+@if (review.length > 0) {
+  <section class="reviews-section">
+    <div class="text-center mb-5">
+      <h2>What Our Customers Say</h2>
+      <p>Real reviews from our customers</p>
+    </div>
+
+    <div class="row g-4">
+      @for (item of review; track item.user._id) {
+        <div class="col-lg-4 col-md-6">
+          <div class="review-card">
+            <div class="review-header">
+              <h5>{{ item.user.name }}</h5>
+
+              <div class="stars">
+                @for (star of [1, 2, 3, 4, 5]; track star) {
+                  <span [class.active]="star <= item.rating"> ★ </span>
+                }
+              </div>
+            </div>
+
+            <p class="review-text">"{{ item.comment }}"</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+}

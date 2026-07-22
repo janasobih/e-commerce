@@ -1,0 +1,14 @@
+.signup {
+  min-height: 100vh;
+  margin-top: 70px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border: none;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #9c7257;
+}

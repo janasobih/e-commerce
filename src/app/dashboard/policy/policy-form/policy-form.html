@@ -1,0 +1,35 @@
+<div class="modal-overlay">
+  <div class="form-modal d-flex justify-content-center">
+    <form class="policy-form" [formGroup]="policyForm" (ngSubmit)="onSubmit()">
+      <h2>{{ policy ? 'Edit Policy' : 'Add Policy' }}</h2>
+
+      <div class="form-group">
+        <label>Title</label>
+
+        <input type="text" formControlName="title" placeholder="Enter policy title" />
+
+        @if (policyForm.get('title')!.invalid && policyForm.get('title')!.touched) {
+          @if (policyForm.get('title')!.errors?.['required']) {
+            <p class="msg">Title is required</p>
+          }
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Content</label>
+
+        <textarea formControlName="content" placeholder="Enter policy content"></textarea>
+
+        @if (policyForm.get('content')?.invalid && policyForm.get('content')?.touched) {
+          <p class="msg">Title is required</p>
+        }
+      </div>
+
+      <div class="actions">
+        <button class="cancel" type="button" (click)="closeForm()">Cancel</button>
+
+        <button class="save" type="submit">Save Policy</button>
+      </div>
+    </form>
+  </div>
+</div>

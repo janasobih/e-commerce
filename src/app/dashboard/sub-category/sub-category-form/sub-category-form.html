@@ -1,0 +1,51 @@
+<div class="modal-overlay">
+  <div class="form-modal">
+    <h2>
+      {{ item ? 'Edit SubCategory' : 'Add SubCategory' }}
+    </h2>
+
+    <form [formGroup]="subCategoryForm" (ngSubmit)="onSubmit()">
+      <label>Name</label>
+
+      <input formControlName="name" />
+
+      <label>Slug</label>
+
+      <input formControlName="slug" />
+
+      <label>Category</label>
+
+      <select formControlName="category">
+        <option value="">Select Category</option>
+
+        @for (cat of category; track cat.slug) {
+          <option [value]="cat.slug">
+            {{ cat.name }}
+          </option>
+        }
+      </select>
+
+      <label>Image</label>
+
+      <input type="file" (change)="onFileChange($event)" />
+
+      <label>
+        <input type="checkbox" formControlName="isActive" />
+
+        Active
+      </label>
+
+      <label>
+        <input type="checkbox" formControlName="isDeleted" />
+
+        Deleted
+      </label>
+
+      <div class="actions">
+        <button type="button" class="cancel" (click)="closeForm()">Cancel</button>
+
+        <button type="submit" class="save" (click)="closeForm()">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="signup d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="card shadow-lg border-0 p-4" style="width: 400px; border-radius: 20px">
+    <h3 class="text-center mb-4 fw-bold">Sign Up</h3>
+
+    <form [formGroup]="signUpForm" (ngSubmit)="signup()">
+      <div class="form-group mb-3">
+        <label for="exampleInputEmail1" class="form-label fw-semibold"> Name </label>
+        <input
+          type=""
+          class="form-control rounded-pill px-3"
+          id="exampleInput"
+          placeholder="Enter your name"
+          formControlName="name"
+        />
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="exampleInputEmail1" class="form-label fw-semibold"> Email Address </label>
+        <input
+          type="email"
+          class="form-control rounded-pill px-3"
+          id="exampleInputEmail1"
+          placeholder="Enter your email"
+          formControlName="email"
+        />
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="exampleInputPassword1" class="form-label fw-semibold"> Password </label>
+        <input
+          type="password"
+          class="form-control rounded-pill px-3"
+          id="exampleInputPassword1"
+          placeholder="Enter your password"
+          formControlName="password"
+        />
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="exampleInputPassword1" class="form-label fw-semibold">Confirm Password </label>
+        <input
+          type="password"
+          class="form-control rounded-pill px-3"
+          id="exampleInputPassword1"
+          placeholder="Enter your password"
+          formControlName="confirmPassword"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold">
+        Login
+      </button>
+    </form>
+  </div>
+</div>

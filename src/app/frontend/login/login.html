@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="card shadow-lg border-0 p-4" style="width: 400px; border-radius: 20px">
+    <h3 class="text-center mb-4 fw-bold">Login</h3>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <div class="form-group mb-3">
+        <label for="exampleInputEmail1" class="form-label fw-semibold"> Email Address </label>
+        <input
+          type="email"
+          class="form-control rounded-pill px-3"
+          id="exampleInputEmail1"
+          placeholder="Enter your email"
+          formControlName="email"
+        />
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="exampleInputPassword1" class="form-label fw-semibold"> Password </label>
+        <input
+          type="password"
+          class="form-control rounded-pill px-3"
+          id="exampleInputPassword1"
+          placeholder="Enter your password"
+          formControlName="password"
+        />
+      </div>
+
+      <!-- <div class="form-check mb-4">
+        <input type="checkbox" class="form-check-input" id="exampleCheck1" />
+        <label class="form-check-label" for="exampleCheck1"> Remember me </label>
+      </div> -->
+
+      <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold">
+        Login
+      </button>
+
+      <p class="text-center mt-3 mb-0">
+        Don't have an account?
+        <a routerLink="" id="regester" class="text-decoration-none">Register</a>
+      </p>
+    </form>
+  </div>
+</div>

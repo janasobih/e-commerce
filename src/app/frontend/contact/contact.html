@@ -1,0 +1,40 @@
+<section class="contact-page">
+  <div class="contact-header">
+    <span>GET IN TOUCH</span>
+
+    <h1>Let's Talk Fashion</h1>
+
+    <p>Questions, feedback, or partnership opportunities? We'd love to hear from you.</p>
+  </div>
+
+  <div class="contact-container">
+    <div class="contact-info">
+      <h2>Contact Information</h2>
+
+      <div class="info-box">
+        @for (item of contact; track item) {
+          <div class="info-item">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.value }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h2>Send Message</h2>
+
+      <form>
+        <input type="text" placeholder="Full Name" />
+
+        <input type="email" placeholder="Email Address" />
+
+        <input type="text" placeholder="Subject" />
+
+        <textarea placeholder="Your Message"></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>

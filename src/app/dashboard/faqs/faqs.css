@@ -1,0 +1,104 @@
+.policy-container {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+/* Form */
+
+.policy-form {
+  background: #fff;
+  max-width: 600px;
+  width: 100%;
+  margin: auto;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.08);
+}
+
+.policy-form h2 {
+  color: var(--dark);
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* Button */
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: #9c7257;
+  transform: translateY(-2px);
+}
+
+/* Cards */
+.policy-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #d8c7b8;
+  border-left: 3px solid var(--accent);
+}
+
+.policy-content {
+  flex: 1;
+}
+
+.policy-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.policy-actions button {
+  width: auto;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.edit-btn {
+  background: var(--accent);
+}
+
+.delete-btn {
+  background: #8b3a3a;
+}
+
+.edit-btn:hover {
+  background: #9c7257;
+}
+
+.delete-btn:hover {
+  background: #6d2d2d;
+}

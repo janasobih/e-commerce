@@ -1,0 +1,113 @@
+<section class="profile-page">
+  <div class="container">
+    <div class="profile-header">
+      <div>
+        <h2>Welcome {{ name }}</h2>
+        <p>Manage your account and track your orders.</p>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <!-- User Info -->
+      <div class="profile-card">
+        <h3>{{ user.name }}</h3>
+
+        <div class="user-info">
+          <div class="info">
+            <span>Email</span>
+            <p>{{ user.email }}</p>
+          </div>
+        </div>
+
+        <!-- <button class="edit-btn" (click)="openModal()">Edit Profile</button> -->
+      </div>
+
+      <!-- Orders -->
+      <div class="orders-section">
+        <h3>My Orders</h3>
+
+        @for (order of orders; track order._id) {
+          <div class="order-card">
+            <div class="order-top">
+              <div>
+                <h4>Order Number : {{ order._id | slice: 0 : 8 }}</h4>
+
+                <small>
+                  {{ order.createdAt | date: 'mediumDate' }}
+                </small>
+              </div>
+
+              <span class="status">
+                {{ order.status }}
+              </span>
+            </div>
+
+            <div class="order-products">
+              <h5>Products</h5>
+
+              @for (item of order.items; track item.product._id) {
+                <div class="product-item">
+                  <img [src]="staticUrlFiles + item.product.img" [alt]="item.product.name" />
+
+                  <div>
+                    <h6>
+                      {{ item.product.name }}
+                    </h6>
+
+                    <p>Price: ${{ item.price }}</p>
+
+                    <p>Quantity: {{ item.quantity }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="shipping-info">
+              <h5>Shipping Address</h5>
+
+              <p>
+                {{ order.shippingAddress.fullName }}
+              </p>
+
+              <p>
+                {{ order.shippingAddress.phone }}
+              </p>
+
+              <p>
+                {{ order.shippingAddress.city }},
+                {{ order.shippingAddress.street }}
+              </p>
+            </div>
+
+            <div class="order-total">Total: ${{ order.totalPrice }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="review-card">
+      <h3>Leave Your Review</h3>
+
+      <p class="review-text">Share your experience with our products</p>
+      <form [formGroup]="review" (ngSubmit)="onSubmit()">
+        <div class="stars">
+          <span
+            *ngFor="let star of [1, 2, 3, 4, 5]"
+            (click)="setRating(star)"
+            [class.active]="star <= rating"
+          >
+            ★
+          </span>
+        </div>
+
+        <textarea
+          rows="5"
+          placeholder="Write your review here..."
+          formControlName="comment"
+        ></textarea>
+
+        <button type="submit" class="submit-review">Submit Review</button>
+      </form>
+    </div>
+  </div>
+</section>

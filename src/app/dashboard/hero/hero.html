@@ -1,0 +1,70 @@
+<div class="hero-management">
+  <div class="page-title">
+    <h1>Hero Section</h1>
+    <p>Manage your website hero banner</p>
+  </div>
+
+  <div class="hero-card">
+    <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" placeholder="Enter hero title" formControlName="title" />
+        </div>
+
+        <div class="form-group">
+          <label>Badge</label>
+          <input type="text" placeholder="Example: New Collection" formControlName="badge" />
+        </div>
+
+        <div class="form-group full">
+          <label>Description</label>
+          <textarea rows="4" placeholder="Enter hero description" formControlName="description">
+          </textarea>
+        </div>
+
+        <div class="form-group full">
+          <label>Marquee Text</label>
+          <input
+            type="text"
+            placeholder="Example: Free shipping worldwide"
+            formControlName="marqueeText"
+          />
+        </div>
+
+        <div class="form-group full">
+          <label>Hero Background Image</label>
+
+          <input type="file" accept="image/*" (change)="onFileChange($event)" />
+
+          <div class="image-preview">
+            <img />
+          </div>
+        </div>
+      </div>
+
+      @if (hero) {
+        <div
+          class="hero-preview"
+          [style.background-image]="
+            'linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)), url(http://localhost:3000' +
+            hero.backgroundImage +
+            ')'
+          "
+        >
+          <div class="overlay"></div>
+
+          <div class="content">
+            <span>{{ hero.badge }}</span>
+
+            <h2>{{ hero.title }}</h2>
+
+            <p>{{ hero.description }}</p>
+          </div>
+        </div>
+      }
+
+      <button type="submit" class="save-btn">Save Hero</button>
+    </form>
+  </div>
+</div>

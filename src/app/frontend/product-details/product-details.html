@@ -1,0 +1,33 @@
+@if (products) {
+  <div class="product-details">
+    <div class="product-main">
+      <div class="product-image">
+        <img [src]="staticUrlFiles + products.img" [alt]="products.name" />
+      </div>
+
+      <div class="product-content">
+        <h1>{{ products.name }}</h1>
+
+        <p class="description">
+          {{ products.desc }}
+        </p>
+
+        <h3 class="price">
+          Price: <span>{{ products.price }} </span>
+        </h3>
+
+        <button class="add-btn" (click)="addToCart()">Add To Cart</button>
+      </div>
+    </div>
+
+    <div class="related-section">
+      <h2>Related Products</h2>
+
+      <div class="related-grid">
+        @for (item of relatedProducts; track item) {
+          <app-product-card [product]="item"> </app-product-card>
+        }
+      </div>
+    </div>
+  </div>
+}

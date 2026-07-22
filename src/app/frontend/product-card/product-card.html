@@ -1,0 +1,29 @@
+<div class="product-card">
+  <div class="image-box">
+    <img [src]="staticUrlFiles + product.img" alt="{{ product.name }}" />
+
+    <span class="category">
+      {{ product.category.name }}
+    </span>
+  </div>
+
+  <div class="product-info">
+    <h5>
+      {{ product.name }}
+    </h5>
+
+    <p class="desc">
+      {{ product.desc }}
+    </p>
+
+    <div class="price-row">
+      <h4>Price : {{ product.price }}</h4>
+    </div>
+
+    <div class="actions">
+      <button class="btn details" [routerLink]="'/products/' + product.slug">Show More</button>
+
+      <button class="btn add-cart" (click)="addToCart()">Add To Cart</button>
+    </div>
+  </div>
+</div>

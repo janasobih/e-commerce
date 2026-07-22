@@ -1,0 +1,193 @@
+<form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+  <section class="checkout-container">
+    <div class="checkout-left">
+      <h2>Checkout</h2>
+
+      <div class="card">
+        <h3>Contact Information</h3>
+
+        <input type="text" placeholder="Full Name" formControlName="fullName" />
+
+        @if (checkoutForm.get('fullName')?.invalid && checkoutForm.get('fullName')?.touched) {
+          <div class="text-danger mt-1">
+            @if (checkoutForm.get('fullName')?.errors?.['required']) {
+              <small>Full Name is required.</small>
+            }
+
+            @if (checkoutForm.get('fullName')?.errors?.['minlength']) {
+              <small>Full Name must be at least 3 characters.</small>
+            }
+          </div>
+        }
+
+        <input type="email" placeholder="Email Address" formControlName="email" />
+
+        @if (checkoutForm.get('email')?.invalid && checkoutForm.get('email')?.touched) {
+          <div class="text-danger mt-1">
+            @if (checkoutForm.get('email')?.errors?.['required']) {
+              <small>Email is required.</small>
+            }
+
+            @if (checkoutForm.get('email')?.errors?.['email']) {
+              <small>Please enter a valid email.</small>
+            }
+          </div>
+        }
+
+        <input type="tel" placeholder="Phone Number" formControlName="phone" />
+
+        @if (checkoutForm.get('phone')?.invalid && checkoutForm.get('phone')?.touched) {
+          <div class="text-danger mt-1">
+            @if (checkoutForm.get('phone')?.errors?.['required']) {
+              <small>Phone Number is required.</small>
+            }
+
+            @if (checkoutForm.get('phone')?.errors?.['pattern']) {
+              <small>Please enter a valid phone number.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="card">
+        <h3>Shipping Address</h3>
+        <div class="row">
+          <input type="text" placeholder="Country" formControlName="country" />
+
+          @if (checkoutForm.get('country')?.invalid && checkoutForm.get('country')?.touched) {
+            <div class="text-danger mt-1">
+              @if (checkoutForm.get('country')?.errors?.['required']) {
+                <small>Country is required.</small>
+              }
+            </div>
+          }
+
+          <input type="text" placeholder="City" formControlName="city" />
+
+          @if (checkoutForm.get('city')?.invalid && checkoutForm.get('city')?.touched) {
+            <div class="text-danger mt-1">
+              @if (checkoutForm.get('city')?.errors?.['required']) {
+                <small>City is required.</small>
+              }
+            </div>
+          }
+
+          <input type="text" placeholder="Street" formControlName="street" />
+
+          @if (checkoutForm.get('street')?.invalid && checkoutForm.get('street')?.touched) {
+            <div class="text-danger mt-1">
+              @if (checkoutForm.get('street')?.errors?.['required']) {
+                <small>Street is required.</small>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <aside class="checkout-right">
+      <h3>Order Summary</h3>
+
+      @for (item of cart?.items; track item._id) {
+        <div class="product">
+          <img [src]="staticUrl + item.product.img" [alt]="item.product.name" />
+
+          <div>
+            <h4>{{ item.product.name }}</h4>
+            <p>Qty : {{ item.quantity }}</p>
+          </div>
+
+          <span>{{ item.subtotal }} EGP</span>
+        </div>
+      }
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>{{ cart.cartCount }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>Free</span>
+      </div>
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>{{ cart.totalPrice }}</span>
+      </div>
+
+      <button type="submit" class="checkout-btn" [disabled]="checkoutForm.invalid">
+        Complete Order
+      </button>
+    </aside>
+  </section>
+</form>
+
+<!-- <section class="checkout-container">
+  <div class="checkout-left">
+    <h2>Checkout</h2>
+
+    <div class="card">
+      <h3>Contact Information</h3>
+
+      <input type="text" placeholder="Full Name" />
+      <input type="email" placeholder="Email Address" />
+      <input type="tel" placeholder="Phone Number" />
+    </div>
+
+    <div class="card">
+      <h3>Shipping Address</h3>
+
+      <input type="text" placeholder="Country" />
+      <input type="text" placeholder="City" />
+
+      <div class="row">
+        <input type="text" placeholder="Street" />
+        <input type="text" placeholder="ZIP Code" />
+      </div>
+    </div>
+  </div>
+
+  <aside class="checkout-right">
+    <h3>Order Summary</h3>
+
+    <div class="product">
+      <img src="https://placehold.co/80x100" alt="" />
+      <div>
+        <h4>Classic Jacket</h4>
+        <p>Qty : 2</p>
+      </div>
+
+      <span>800 EGP</span>
+    </div>
+
+    <div class="product">
+      <img src="https://placehold.co/80x100" alt="" />
+      <div>
+        <h4>Oversized Hoodie</h4>
+        <p>Qty : 1</p>
+      </div>
+
+      <span>450 EGP</span>
+    </div>
+
+    <hr />
+
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <span>1250 EGP</span>
+    </div>
+
+    <div class="summary-row">
+      <span>Shipping</span>
+      <span>Free</span>
+    </div>
+
+    <div class="summary-row total">
+      <span>Total</span>
+      <span>1250 EGP</span>
+    </div>
+
+    <button class="checkout-btn">Complete Order</button>
+  </aside>
+</section> -->

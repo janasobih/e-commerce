@@ -1,0 +1,30 @@
+<div class="policy-container">
+  <button (click)="openForm()">Add Policy</button>
+
+  @if (isFormOpen) {
+    <app-faqs-form
+      [faq]="selectedFaq"
+      (faqAdded)="onAdded($event)"
+      (saved)="(faq)"
+      (close)="closeForm()"
+    >
+    </app-faqs-form>
+  }
+
+  <div class="policy-list">
+    @for (item of faq; track item._id) {
+      <div class="policy-card">
+        <div class="policy-content">
+          <h3>{{ item.quation }}</h3>
+          <p>{{ item.answer }}</p>
+        </div>
+
+        <div class="policy-actions">
+          <button class="edit-btn" (click)="openForm(item)">Edit</button>
+
+          <button class="delete-btn" (click)="onDelete(item)">Delete</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

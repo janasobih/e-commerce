@@ -1,0 +1,31 @@
+<div class="review-dashboard">
+  <h2>Review Management</h2>
+
+  @for (review of reviews; track review._id) {
+    <div class="review-card">
+      <div class="top">
+        <h4>{{ review.user.name }}</h4>
+
+        <span class="status {{ review.status }}">
+          {{ review.status }}
+        </span>
+      </div>
+
+      <div class="stars">
+        <span *ngFor="let star of [1, 2, 3, 4, 5]" [class.active]="star <= review.rating"> ★ </span>
+      </div>
+
+      <p>{{ review.comment }}</p>
+
+      <div class="buttons">
+        <button class="approve" (click)="approve(review._id)">Approve</button>
+
+        <button class="reviewed" (click)="reviewed(review._id)">Reviewed</button>
+
+        <button class="pending" (click)="pending(review._id)">Pending</button>
+
+        <button class="delete" (click)="delete(review._id)">Delete</button>
+      </div>
+    </div>
+  }
+</div>

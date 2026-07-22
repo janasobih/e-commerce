@@ -1,0 +1,104 @@
+<div class="modal-overlay">
+  <div class="form-modal">
+    <div class="product-card">
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Product Name</label>
+
+            <input type="text" placeholder="Enter product name" formControlName="name" />
+          </div>
+
+          <div class="form-group">
+            <label>Slug</label>
+
+            <input type="text" placeholder="product-slug" formControlName="slug" />
+          </div>
+
+          <div class="form-group">
+            <label>Price</label>
+
+            <input type="number" placeholder="Enter price" formControlName="price" />
+          </div>
+
+          <div class="form-group">
+            <label>Stock</label>
+
+            <input type="number" placeholder="Available quantity" formControlName="stock" />
+          </div>
+
+          <div class="form-group">
+            <label>Category</label>
+
+            <select formControlName="category">
+              <option value="">Select Category</option>
+
+              @for (cat of category; track cat.slug) {
+                <option [value]="cat.slug">
+                  {{ cat.name }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Sub Category</label>
+
+            <select formControlName="subcategory">
+              <option value="">Select Sub Category</option>
+
+              @for (sub of subCategory; track sub.slug) {
+                <option [value]="sub.slug">
+                  {{ sub.name }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label>Description</label>
+
+            <textarea rows="4" placeholder="Product description" formControlName="desc"> </textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Product Image</label>
+
+            <input type="file" accept="image/*" (change)="onFileChange($event)" />
+          </div>
+        </div>
+
+        <div class="options">
+          <label>
+            <input type="checkbox" formControlName="isActive" />
+
+            Active
+          </label>
+
+          <label>
+            <input type="checkbox" formControlName="isBestSeller" />
+
+            Best Seller
+          </label>
+
+          <label>
+            <input type="checkbox" formControlName="isNewArrival" />
+
+            New Arrival
+          </label>
+
+          <label>
+            <input type="checkbox" formControlName="isDeleted" />
+
+            Deleted
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" class="cancel" (click)="closeForm()">Cancel</button>
+
+          <button type="submit" class="save" (click)="closeForm()">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

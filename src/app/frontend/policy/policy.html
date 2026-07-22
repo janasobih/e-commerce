@@ -1,0 +1,22 @@
+<section class="policy-page">
+  <div class="policy-header">
+    <span>LEGAL INFORMATION</span>
+
+    <h1>Privacy Policy</h1>
+
+    <p>
+      Please read our privacy policy carefully to understand how we collect, use and protect your
+      information.
+    </p>
+  </div>
+
+  <div class="policy-container">
+    @for (item of policy; track item) {
+      <div class="policy-section">
+        <h2>{{ item.title }}</h2>
+
+        <p>{{ item.content }}</p>
+      </div>
+    }
+  </div>
+</section>
